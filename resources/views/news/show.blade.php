@@ -69,7 +69,7 @@
                             {{ $news->birthdayUser?->name }}
                         </h1>
                         <p class="text-pink-100 text-sm mb-2">
-                            {{ $news->birthdayUser?->department?->name ?? '-' }} &bull {{ $news->birthdayUser?->position?->name ?? '-' }}
+                            {{ $news->birthdayUser?->department?->name ?? '-' }} &bull; {{ $news->birthdayUser?->position?->name ?? '-' }}
                         </p>
                         @if($news->birthdayUser?->birth_date)
                             <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur rounded-full px-4 py-1.5 text-white text-sm font-semibold">
@@ -216,8 +216,11 @@
                         </div>
                     @endif
                     <div class="flex-1">
+                        {{-- Pakai {!! !!}, bukan {{ }}, supaya &#127881; menjadi emoji
+                             dan bukan teks mentah. Aman karena kedua pilihannya
+                             kalimat tetap, bukan masukan dari pengguna. --}}
                         <textarea name="comment" rows="3" required
-                                  placeholder="{{ $news->isBirthday() ? 'Tulis ucapan selamat ulang tahun... &#127881;' : 'Tulis komentarmu di sini...' }}"
+                                  placeholder="{!! $news->isBirthday() ? 'Tulis ucapan selamat ulang tahun... &#127881;' : 'Tulis komentarmu di sini...' !!}"
                                   class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary-700 resize-none bg-gray-50 focus:bg-white transition"></textarea>
                         <div class="flex justify-end mt-2">
                             <button type="submit"
