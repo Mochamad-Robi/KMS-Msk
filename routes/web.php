@@ -16,9 +16,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\FaqController;
+use App\Http\Controllers\ChatController;
 
 
-// ── Guest routes ──────────────────────────────────────────
+// ---- Guest routes --------------------------------------------
 Route::middleware('guest')->group(function () {
     Route::get('/login',       [LoginController::class, 'showLogin'])->name('login');
     Route::post('/login',      [LoginController::class, 'login']);
@@ -32,7 +33,7 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-// ── Protected routes ──────────────────────────────────────
+// ---- Protected routes ----------------------------------------
 Route::middleware(['auth', 'active'])->group(function () {
 
     // Dashboard
@@ -120,7 +121,15 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::post('/birthday-wish/{user}', [\App\Http\Controllers\BirthdayWishController::class, 'store'])
     ->name('birthday.wish.store');
 
-    // ── Admin only ────────────────────────────────────────
+    // Forum Obrolan Umum
+    Route::prefix('forum')->name('chat.')->group(function () {
+        Route::get('/',           [ChatController::class, 'index'])->name('index');
+        Route::get('/fetch',      [ChatController::class, 'fetch'])->name('fetch');
+        Route::post('/',          [ChatController::class, 'store'])->name('store');
+        Route::delete('/{message}', [ChatController::class, 'destroy'])->name('destroy');
+    });
+
+    // ---- Admin only ------------------------------------------
     Route::prefix('admin')->name('admin.')->middleware('role:admin,super-user')->group(function () {
 
         // Users
